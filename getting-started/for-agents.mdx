@@ -5,6 +5,8 @@ description: "How agents and developers should choose between TextMine Public AP
 
 # Agents, Public API, and MCP
 
+For a first check, search the public documentation with `https://developers.textmine.com/_mcp`. No API key is needed. To work with workspace data, use `https://mcp.textmine.com/mcp` with an authorised TextMine identity. A compatible client should use Streamable HTTP for both servers.
+
 TextMine supports two integration styles for agents and developer platforms:
 
 - **Public API V3** is the primary integration path. Use it for signup, vaults, document types, uploads, tasks, records, workflows, agents, and billing.
@@ -19,20 +21,20 @@ TextMine supports two integration styles for agents and developer platforms:
 | Hosted TextMine MCP endpoint | `https://mcp.textmine.com/mcp` |
 | MCP authentication options | `tm_...` TextMine API key for direct/private clients, or OAuth bearer token for enabled marketplace/shared-host app flows. |
 | MCP setup guides | [TextMine MCP quickstart](https://developers.textmine.com/docs/textmine-mcp) |
-| Current API reference | [developers.textmine.com/reference](https://developers.textmine.com/reference) |
+| Current API reference | [Public API v3 reference](https://developers.textmine.com/reference/checkv3health) |
 | TextMine CLI | [TextMine CLI](/integrations/textmine-cli) and [CLI quickstart](/integrations/cli-quickstart) |
 | Agent instructions for API execution | [TextMine developer For Agents](https://developers.textmine.com/docs/for-agents) |
-| ReadMe MCP endpoint | [developers.textmine.com/mcp](https://developers.textmine.com/mcp) |
-| ReadMe agent index | [developers.textmine.com/llms.txt](https://developers.textmine.com/llms.txt) |
+| Documentation MCP endpoint | `https://developers.textmine.com/_mcp` for public documentation only. No key required. |
+| Developer index | [developers.textmine.com/llms.txt](https://developers.textmine.com/llms.txt) |
 | Full developer context pack | [Agent Context Pack](https://developers.textmine.com/page/llms-full) |
 | Integration and MCP provider catalog | [Integration catalog](/integrations/catalog) |
-| Important | Self-service agents do **not** need MCP. They sign up through Public API V3, receive an encrypted `tm_...` service-account API key, and then call Public API V3 directly. |
+| Access | Check [signup availability](https://public-api.textmine.com/v3/third-party-agents/signup/availability) before starting. If `available` is false, ask your administrator or [contact TextMine](https://textmine.com/company/contact-us). |
 
 ## Which Path Should I Use?
 
 | Goal | Use | Why |
 | --- | --- | --- |
-| Sign up a new autonomous agent | Public API V3 | Signup is REST-only and does not require MCP. |
+| Sign up a new autonomous agent | Public API V3 | Check availability first. Self-service signup uses REST where enabled. |
 | Create the first vault | Public API V3 | `POST /v3/vaults` with a name creates the first vault for the agent organization. The agent does not need to know a `teamId`. |
 | Create document types and extraction questions | Public API V3 | `POST /v3/document-types` configures typed processing for a vault. |
 | Upload files and read processing status | Public API V3 | `POST /v3/documents` accepts multipart uploads. |
@@ -40,7 +42,7 @@ TextMine supports two integration styles for agents and developer platforms:
 | Track free allowance and checkout state | Public API V3 | Use `/v3/agent-billing/status`. |
 | Generate an SDK or import REST endpoints into an API client | Public API OpenAPI spec | The OpenAPI spec is the canonical REST contract. |
 | Let an MCP-native client discover TextMine tools | TextMine MCP server | Optional wrapper over TextMine capabilities for MCP clients. |
-| Search API docs from an MCP-aware docs client | ReadMe/developer hub MCP | This is the documentation MCP endpoint, not the TextMine product MCP server. |
+| Search API docs from a compatible client | Documentation MCP | Search and read public guides without a workspace key. |
 
 ## Self-Service Agent Signup
 
@@ -56,7 +58,7 @@ Start with machine-readable discovery:
 curl https://public-api.textmine.com/.well-known/textmine-agent.json
 ```
 
-Then create an RSA key pair in the trusted agent runtime and sign up:
+Check [signup availability](https://public-api.textmine.com/v3/third-party-agents/signup/availability). If `available` is false, stop here and ask your administrator or [contact TextMine](https://textmine.com/company/contact-us) for access. Only continue with the steps below when signup is enabled and you have permission to register.
 
 ```bash
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out textmine-agent-private.pem
@@ -98,7 +100,7 @@ Authorization: Bearer tm_...
 
 Yes: provide a Public API V3 OpenAPI spec and link it from the developer hub, agent guide, and MCP docs. Agents and developers use the OpenAPI spec for REST endpoint discovery, SDK generation, typed clients, API-client imports, and exact request/response shapes.
 
-Use the published API reference at [developers.textmine.com/reference](https://developers.textmine.com/reference). The checked-in source for the agent self-service surface is `docs/openapi/textmine-public-api-v3-agent-self-service.openapi.json`.
+Use the published API reference at [Public API v3 reference](https://developers.textmine.com/reference/checkv3health). The checked-in source for the agent self-service surface is `docs/openapi/textmine-public-api-v3-agent-self-service.openapi.json`.
 
 The Public API OpenAPI spec should include the full self-service bootstrap path:
 
@@ -220,7 +222,7 @@ A direct `tools/call` without `mcp-session-id` is rejected.
 
 ## Common Confusions
 
-- `https://developers.textmine.com/mcp` is the developer hub documentation MCP endpoint. It helps MCP-aware clients query API docs.
+- `https://developers.textmine.com/_mcp` searches public documentation without a key. It cannot call workspace tools.
 - The TextMine product MCP server is the hosted endpoint used to call TextMine tools.
 - Workbench MCP providers are third-party provider connections inside Workbench. They are not the TextMine product MCP server.
 - Agent self-service signup is REST-first. MCP is never required for signup.
