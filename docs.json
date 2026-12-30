@@ -46,7 +46,8 @@
               "vault/document-types-and-tags",
               "vault/explore",
               "vault/tags-and-extraction",
-              "vault/ask-vault-and-reports"
+              "vault/ask-vault-and-reports",
+              "vault/policy-conflicts"
             ]
           },
           {
