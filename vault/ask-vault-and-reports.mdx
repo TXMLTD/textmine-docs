@@ -7,14 +7,34 @@ Ask Vault answers questions using Vault documents, extracted tags, and optional 
 
 For the broader Vault capability map, see [Vault and editor capabilities](/vault/capabilities).
 
+Select **Ask Vault** next to **Vault Settings**. Check the **Running on vault** line before typing. In this example the panel shows AP. Name the invoice in your question and check the sources in the reply, even if you’ve ticked a row in the list.
+
+![Ask Vault shows Running on vault: AP, with controls for chat history, pop out and close.](/images/vault-ask-current-vault.jpeg "Clipboard")
+
 ## Ask a question
 
 Use Ask Vault for quick answers, comparisons, summaries, or extraction questions. If the question names a specific folder, subset, or document group, resolve those documents first rather than asking the whole Vault.
+
+For a single invoice, try this question and select **Ask**.
+
+“For invoice AQ-1048, show the invoice number, net subtotal, VAT, gross total and PO number. Quote the source for each value. If the PO number is missing, say ‘not found’.”
+
+![The question names invoice AQ-1048, requests sources for each amount and asks for “not found” if the PO number is missing.](/images/vault-ask-invoice-question.jpeg "Clipboard")
 
 ## Create reports
 
 Use reports when you need a saved analysis, table, comparison, or evidence-backed output. Reports can be created from selected documents, search results, or resolved document groups.
 
+In **All documents**, hover over a row and tick the box beside its name. Check each file you want to include, then select the clipboard icon labelled **Generate Report**. To find an existing report, use the bar chart labelled **Reports**.
+
+![On the All Documents toolbar the clipboard shows Generate Report. The bar chart further right opens Reports.](/images/vault-generate-report-toolbar.jpeg "Clipboard")
+
+For example, ask for one row per invoice with the supplier, invoice number, gross amount, currency and source page. Ask for a separate list of missing PO numbers. Compare the row count with your selection before sharing the report.
+
 ## Sources
 
 Good Vault answers should stay close to the source documents and extracted evidence. For important outputs, include the source document names and the fields or text used to reach the answer.
+
+Open **AQ-1048** and select **Invoice total amount** in **Tags**. On page 1, GBP 1,000.00 net plus GBP 200.00 VAT gives a gross total of **GBP 1,200.00**. The invoice shows no PO number, so leave that field blank or mark it as missing. AQ-1048 identifies the invoice.
+
+![The PDF shows GBP 1,000 net plus GBP 200 VAT. The highlighted gross total matches the Invoice total amount tag of GBP 1,200.](/images/vault-ask-check-invoice-total.jpeg "Clipboard")
