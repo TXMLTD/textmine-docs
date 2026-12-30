@@ -7,6 +7,20 @@ Tags define what TextMine should extract, review, and reuse from Vault documents
 
 Use this page when designing extraction configuration or explaining how Vault tags work.
 
+## Review an invoice in AP
+
+Open a processed invoice and select **Tags**. Read the count under **Search tags**. The sample invoice AQ-1048 has seven results, five answered and two unanswered. Match **Vendor Name** and **Invoice Number** to the PDF before checking the amounts.
+
+![The Tags panel shows seven results, including Alder Quay Services, invoice AQ-1048 and the GBP 1,200.00 total.](/images/vault-invoice-tag-results.jpeg "Clipboard")
+
+Search for **items**. The **Line items** result shows the quantity, unit price and net total. **Expense items** describes the same service. Count the charge once. Here the net amount of GBP 1,000.00 plus GBP 200.00 VAT gives a gross invoice total of GBP 1,200.00.
+
+![Searching for items shows a net line total of 1,000.00 and a separate Expense items description for the same service.](/images/vault-invoice-line-and-expense-items.jpeg "Clipboard")
+
+Search for **PO number**. An unanswered tag means TextMine found no answer for that field. Check the original for a purchase order reference. If there is none, leave the field unanswered. AQ-1048 identifies the invoice.
+
+![Searching for PO number returns one unanswered tag with the message “No answer was found in this document.”](/images/vault-invoice-po-unanswered.jpeg "Clipboard")
+
 ## Tag scopes
 
 | Scope | What it means | Common use |
@@ -38,6 +52,18 @@ Default tags can be copied, reused, and applied when documents are processed or 
 ## Custom tags
 
 Custom tags are user-defined questions that can be run against selected documents or a Vault scope. They are useful when the field is not part of the standard document type or when a team needs temporary or evolving extraction.
+
+To add a question for the open document, select **Custom Tags** in the **Tags** toolbar. Search the existing questions first. If there is no match, choose **Create Custom Tag**.
+
+In **Question**, try “Which property does this invoice cover? Return the property name exactly as printed.” Use **Description** to explain how to handle a missing property and **Label** for a short name such as “Property name”.
+
+![The Create Custom Tag form asks which property an invoice covers, with a description for missing values and the label Property name.](/images/vault-custom-tag-question.jpeg "Clipboard")
+
+Use standard document Q&A for a value printed in one place. Choose **Aggregation** to combine evidence from several sections, **Table extraction & Q&A** for rows and columns, or **Chained tag** to use earlier tag answers as input.
+
+![Analysis options include Aggregation and Table extraction & Q&A. Connections contains Semantic tag and Chained tag.](/images/vault-custom-tag-analysis-options.jpeg "Clipboard")
+
+Select **Save** to store the question. In **Custom Tags Settings**, select the tag and choose **Process** to run it. Compare the result with the PDF. For AQ-1048 the Property field reads “Tern Court, East Wing”.
 
 Common custom tag modes include:
 
@@ -81,6 +107,12 @@ Use chained tags when the answer depends on intermediate extraction. For example
 
 Chained tags cannot be treated like independent extraction. Agents should inspect the source tags first, confirm their status, and rerun upstream tags or tables if the context is stale.
 
+For a follow-up question, turn on **Chained tag** under **Connections**. Use the plus beside **Source Tags** to choose the earlier answers.
+
+For AQ-1048, select **Line items** and **Invoice total amount**, then confirm with the tick. Ask “What is the difference between the gross invoice total and the sum of net line items?” The difference is GBP 200.00. Check the VAT line in the PDF before attributing that difference to tax.
+
+![Select Source Tags shows Line items and Invoice total amount ticked, with the confirmation tick in the bottom right.](/images/vault-chained-tag-invoice-inputs.jpeg "Clipboard")
+
 ## Entity tags
 
 Entity tags use entity resolution. Instead of a free-form question, the user defines entity names or categories, optionally with descriptions. TextMine extracts and resolves those entities from the document context.
@@ -98,6 +130,12 @@ Entity extraction can feed the Vault entity graph, Records, workflows, and chain
 ## Image tags
 
 Image tags use multimodal question answering over an image region. They can be created from a selected screenshot region in the Vault editor or from embedded image detection.
+
+In the PDF editor, select **Create Image Tag** in the **Tags** toolbar. Drag over the relevant row and its column headings. Check the preview before saving. If the description or a heading is cut off, close the form, zoom out and select the area again.
+
+Ask one question about the visible region, such as “What unit price is shown for monthly cleaning of common areas?” The **Unit price** column shows 1,000.00. The currency appears elsewhere on AQ-1048, so check the invoice header for that detail.
+
+![Create Image Tag shows the selected cleaning row with quantity, unit price and net columns above the example question.](/images/vault-image-tag-select-row.jpeg "Clipboard")
 
 Image tags store image context such as page number, coordinates, width, height, and the uploaded image asset. They are useful for:
 
@@ -164,6 +202,14 @@ Tag answers move through processing states and may need human validation. A good
 - Whether upstream chained sources completed successfully.
 
 For durable downstream use, prefer validated tags or outputs with clear source evidence.
+
+Hover over the information icon on a tag card. A page number helps you find the passage. If the message says the answer has **no verified supporting reference**, open the original and confirm the value and its label before validating.
+
+![The information icon on the Page 1 card says the answer has no verified supporting reference.](/images/vault-tag-supporting-reference.jpeg "Clipboard")
+
+For a wrong value, choose the pencil labelled **Edit answer**, correct the field and select **Save**. Use **Cancel** to keep the current answer. Check the saved value against the source, then select **Validate field** on that card. Use **Validate all** only once you have checked every value it will confirm.
+
+![Edit answer opens the Invoice total amount field with the current value and the Cancel and Save buttons.](/images/vault-invoice-edit-answer.jpeg "Clipboard")
 
 ## Agent guidance
 
