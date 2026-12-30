@@ -47,7 +47,8 @@
               "vault/explore",
               "vault/tags-and-extraction",
               "vault/ask-vault-and-reports",
-              "vault/policy-conflicts"
+              "vault/policy-conflicts",
+              "vault/compare-documents"
             ]
           },
           {
