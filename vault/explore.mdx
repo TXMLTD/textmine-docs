@@ -4,49 +4,44 @@ description: "Ask questions, compare documents, and turn Vault evidence into cle
 sidebarTitle: "Explore"
 ---
 
-Explore helps you investigate a set of Vault documents without opening them one by one. Choose the documents you want to review, ask a question in plain language, and get an answer with clear findings, tables, and charts.
+Use Explore when the answer depends on several files. For example, you can compare payment terms across agreements, find auto-renewal clauses or check which version of a policy applied on a particular date.
+
+Open your vault and select **All documents**. Choose the document with the magnifying glass between the grid and Comparisons. Select **\+** beside **Saved views** to start a new view.
+
+![The Explore icon, a document with a magnifying glass, is selected between the grid and Comparisons.](/images/vault-explore-tab.jpeg "Clipboard")
 
 ## Choose your document scope
 
-1. Open **Vault** and select **Explore**.
-2. Search or browse the documents available in your Vault.
-3. Select the documents you want to include, or use **Select all** and **Clear** to manage the selection quickly.
-4. Use **Selected only** to check exactly which documents are in scope.
-5. Turn on **Include Vault tags and extracted information** when you want Explore to use structured data alongside the document text.
+Open **Choose documents** and check the count before asking a question. For a focused comparison, use **Clear**, search by name and tick the files you need. Use **Select all** for a review of the whole list.
 
-The selected document count is shown at the top of the page. Use **Choose documents** to change the scope at any time.
+Choose **Selected only** to check your selection. In the Policies example, the view starts with 17 documents. Selecting just the two SAF-110 revisions changes the count to **2 documents in scope**. Keep **Include vault tags and extracted information** on if the question needs extracted fields as well as document text.
+
+![Selected only shows the two checked SAF-110 files. The document count is two and Include vault tags and extracted information is on.](/images/vault-explore-selected-only.jpeg "Clipboard")
 
 ## Ask a question
 
-Type a question in the prompt box using everyday language. Explore works well for questions such as:
+Check the **Shared view** label. The first question saves the view for the vault, so use wording suitable for that team. Name the files or fields, give a date if it matters and ask for the passage behind the answer.
 
-- Find all consistent and inconsistent terms
-- Compare payment terms
-- Summarise key clauses
-- Find auto-renewal clauses
+Try “Which revision of SAF-110 applied on 15 September 2026? Quote the effective date and any text that replaces an earlier version.” Use **Shift + Enter** for a new line. Select the arrow to send the question.
 
-You can edit the question and ask a follow-up when you want to refine the result. Saved views can keep a useful document scope and prompt together so your team can return to the same analysis later.
+![Shared Explore view with two documents and a question asking which revision of SAF-110 applied on 15 September 2026.](/images/vault-explore-policy-question.jpeg "Clipboard")
 
 ## Review the answer
 
-Explore presents the answer in sections that are easy to scan:
+Read the findings and open the source passages. If two dates differ, check whether one belongs to an earlier revision. Ask a follow-up if the answer leaves a gap. For a worked example, [investigate a policy conflict in the rule matrix and chronology](/vault/policy-conflicts).
 
-- **Key findings** highlight the most important patterns and differences.
-- **Tables** organise extracted values so you can compare documents directly.
-- **Charts** make trends and outliers easier to spot.
-- **Source details** help you trace the answer back to the documents in scope.
-
-Download a table as **CSV** or a chart as **PNG** when you need to share the result or use it in another document.
+Tables let you compare values across documents. Charts help you spot patterns and outliers. Where available, download the table as a CSV, the chart as a PNG or the report as a Word document or PDF.
 
 ## Share a saved view
 
-Save an analysis that you expect to reuse. Depending on your Vault permissions, you can share the view with other people in the Vault. Shared views preserve the document scope and question so everyone starts from the same context.
+Open **Saved views** and check the document count and date, especially when two questions have the same title. In this example, one saved view covers two files and another covers 17. Expand **View scope** to inspect the files. Searching that list leaves the analysis unchanged.
+
+![Saved views in the Policies vault. The selected question has 17 documents. The plus button starts a new view.](/images/vault-explore-saved-views.jpeg "Clipboard")
+
+Choose **History** to revisit earlier answers. If a source or tag changed, check the scope and use **Reprocess view** where available. A new file may need to be added to the selection.
 
 ## Tips for better results
 
-- Keep the document scope focused when you need a precise comparison.
-- Name the documents or fields you care about in the question.
-- Include Vault tags and extracted information for questions about structured values.
-- Review important findings against the source documents before relying on them.
-
-Explore is designed to help you find patterns quickly; it does not change the documents you select. AI-generated answers can make mistakes, so always check important information against the source documents.
+- For a precise comparison, include relevant amendments and exceptions and leave out unrelated drafts.
+- Ask Explore to separate missing evidence from differences it can confirm.
+- Check important findings against the originals. Explore can make mistakes and leaves the source files unchanged.
