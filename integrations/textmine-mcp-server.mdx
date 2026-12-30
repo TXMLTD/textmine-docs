@@ -17,14 +17,14 @@ https://mcp.textmine.com/mcp
 
 Use a different TextMine-issued MCP host only when a customer-specific deployment guide explicitly provides one.
 
-Do not use `https://developers.textmine.com/mcp` for TextMine product tool calls. That is the developer hub MCP endpoint for API reference discovery.
+For public documentation, add `https://developers.textmine.com/_mcp` as a separate Streamable HTTP server without an API key. It searches the developer guides and reads pages. It has no access to workspace data.
 
 ## How it fits
 
 TextMine has three agent-facing surfaces that are easy to confuse:
 
 - **TextMine MCP server** exposes TextMine product tools to external MCP clients. It is backed by Public API V3.
-- **ReadMe MCP server** is hosted by the developer hub and helps agents discover API documentation and generated API operations from [developers.textmine.com](https://developers.textmine.com).
+- **Documentation MCP** reads the [developer guides and API reference](https://developers.textmine.com/docs/textmine-mcp) without accessing a workspace.
 - **Workbench MCP providers** are in-app integrations that let Workbench browse and import files from connected providers such as storage systems.
 
 For API operation details, examples, and client setup, use [API and developer docs](/integrations/api-and-developer-docs) or the developer hub's [agent guide](https://developers.textmine.com/docs/for-agents). For provider and integration inventory, see [Integration catalog](/integrations/catalog).
@@ -98,7 +98,7 @@ Current tool areas include:
 - Team and Vault users.
 - Integrations, provider connection status, provider folder listing, and provider file listing.
 
-When an agent needs exact request or response shapes, route it to the [Public API reference](https://developers.textmine.com/reference). When it needs product semantics, route it back to this Mintlify docs site.
+When an agent needs exact request or response shapes, route it to the [Public API reference](https://developers.textmine.com/reference/checkv3health). When it needs product semantics, route it back to this Mintlify docs site.
 
 ## Import and provider support
 
@@ -118,7 +118,7 @@ The MCP service forwards the authenticated caller to Public API V3. Public API r
 
 The caller can be represented by a `tm_...` TextMine API key or, for enabled marketplace/shared-host app flows, an OAuth bearer token. OAuth callers are resolved server-side before the MCP request reaches Public API V3.
 
-Self-service agents should first get a `tm_...` service-account key through [Agent self-service signup](/integrations/third-party-agent-signup). Enterprise, private, and customer-dedicated deployments should use support-led provisioning unless their setup guide provides an OAuth connection flow.
+Check [signup availability](https://public-api.textmine.com/v3/third-party-agents/signup/availability) before using [agent self-service signup](/integrations/third-party-agent-signup). If it is unavailable, ask your administrator or [contact TextMine](https://textmine.com/company/contact-us). Enterprise, private, and customer-dedicated deployments should use support-led provisioning unless their setup guide provides an OAuth connection flow.
 
 Do not rely on a shared service user for user-facing MCP clients. Each connection should represent the TextMine user or service account whose Vaults, records, integrations, and tasks the agent may access.
 
