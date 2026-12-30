@@ -11,6 +11,26 @@ Use document types to group documents with similar extraction needs, such as NDA
 
 A document type can define the expected default tags for that class of document. It can also be associated with Vault-specific processing settings such as table extraction, embedded image classification, extensive text extraction, and image model processing.
 
+Check the original file and note any approved values before changing a type. Reprocessing can remove validated fields. If the type is correct and one answer is wrong, edit that answer in **Tags**.
+
+In **All documents**, find the file and check the **Type** column. The two SAF-110 revisions below both show **Policy**. A revision number identifies a version of the file. It usually has no effect on the type you should choose.
+
+![All documents shows two processed revisions of SAF-110. Both have Policy in the Type column.](/images/vault-document-list-type-column.jpeg "Clipboard")
+
+Select the type label in the list or beside **PDF** and **Plain text** in the editor. In the AP example, the menu shows **Invoice** as the current type. Choose a different type only if it matches the original document. If the menu has no suitable option, ask the Vault owner to check the available types.
+
+![Selecting the Invoice label opens Change the document’s type and lists the alternatives available in this Vault.](/images/vault-change-document-type.jpeg "Clipboard")
+
+## Assign one type to several files
+
+Hover over each row, tick the files that need the same type and select **Assign type** in the toolbar. Compare the count in the dialog with your selection. If an unrelated file is included, select **Cancel** and adjust the selection.
+
+Choose the **Document type** and read the warning before selecting **Assign type**. This replaces the existing type on every selected file and processes its type-specific fields.
+
+![Assign type to 2 documents warns that the new type replaces existing types and processes their fields.](/images/vault-bulk-assign-type.jpeg "Clipboard")
+
+When processing finishes, reopen the documents and compare the refreshed tags with the original files. Check any values your team had already corrected or validated.
+
 ## Default tags
 
 Default tags are reusable extraction fields for a document type. They are best for stable fields that should be extracted whenever a document of that type is processed.
