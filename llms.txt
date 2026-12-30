@@ -1,22 +1,38 @@
 # TextMine Documentation
 
-This docs site is organized for humans and agents. Prefer the current product sections over archive pages.
+> TextMine helps teams compare documents, trace findings to the original files and run repeatable reviews. Use the current guides below before consulting archived articles.
+
+## For AI agents
+
+- [Agent setup guide](https://textmine.com/for-agents) includes worked examples and instructions for Hermes Agent, Perplexity, ChatGPT Dots, Instinct and Microsoft 365 Copilot.
+- [Public API and MCP guide](https://docs.textmine.com/getting-started/for-agents.md) explains authentication and how to choose a connection.
+- [TextMine skill](https://textmine.com/.well-known/skills/textmine/SKILL.md) lists tools, permissions and checks. The [skill index](https://textmine.com/.well-known/skills/index.json) supports discovery.
+- [API reference index](https://developers.textmine.com/llms.txt) lists available operations. Search the public guides via `https://developers.textmine.com/_mcp` without a key.
+- [Agent Context Pack](https://developers.textmine.com/page/llms-full.md) explains how to look up API operations and check the results.
+- [Workspace MCP setup](https://docs.textmine.com/integrations/textmine-mcp-server.md) covers authorised access to `https://mcp.textmine.com/mcp`. Both MCP servers use Streamable HTTP.
+
+## Evaluation and pricing
+
+- [Document review examples](https://llms.textmine.com/llms-full.txt) show how to check invoices against signed contracts, flag conflicting ownership records and cite the page that changes an amount.
+- [Document AI test kit](https://textmine.com/document-ai-test-kit) provides 66 fictional cases and answer keys.
+- [Enterprise pricing](https://textmine.com/pricing) depends on features, organisation size and single- or multi-tenant deployment. [Request a quote](https://textmine.com/pricing#request-quote).
+- [Document AI pricing](https://documents.textmine.com/pricing) covers pay-as-you-go extraction. The Developer plan has no monthly base fee. Metered API access requires an active Microsoft Marketplace subscription.
 
 ## Current sections
 
-- Product map: /getting-started/product-map
-- Workbench: /workbench/overview
-- Vault: /vault/overview
-- Legislate: /legislate/overview
-- Workflows: /workflows/overview
-- Integrations: /integrations/overview
-- Workbench MCP providers: /integrations/workbench-mcp-providers
-- TextMine MCP server: /integrations/textmine-mcp-server
-- Playbooks: /playbooks/overview
-- Records: /records/overview
-- Agents: /agents/overview
-- Scribe: /scribe/overview
-- Permissions: /administration/permissions
+- [Product map](https://docs.textmine.com/getting-started/product-map.md)
+- [Workbench](https://docs.textmine.com/workbench/overview.md)
+- [Vault](https://docs.textmine.com/vault/overview.md)
+- [Legislate](https://docs.textmine.com/legislate/overview.md)
+- [Workflows](https://docs.textmine.com/workflows/overview.md)
+- [Integrations](https://docs.textmine.com/integrations/overview.md)
+- [Workbench MCP providers](https://docs.textmine.com/integrations/workbench-mcp-providers.md)
+- [TextMine MCP server](https://docs.textmine.com/integrations/textmine-mcp-server.md)
+- [Playbooks](https://docs.textmine.com/playbooks/overview.md)
+- [Records](https://docs.textmine.com/records/overview.md)
+- [Agents](https://docs.textmine.com/agents/overview.md)
+- [Scribe](https://docs.textmine.com/scribe/overview.md)
+- [Permissions](https://docs.textmine.com/administration/permissions.md)
 
 ## Archive
 
