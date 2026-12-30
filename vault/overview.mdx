@@ -7,6 +7,32 @@ Vault is the document intelligence surface in TextMine. Use it to collect docume
 
 For the full Vault and validation-editor reference, see [Vault and editor capabilities](/vault/capabilities).
 
+## Find a document and check its status
+
+Open **Vault** in the sidebar, choose your team’s vault and select **All documents**. Search by document name or use **Filters** to narrow the list. If your vault has a **Client Vaults** tab, use it to browse a specific client’s folders.
+
+In this accounts payable example, **AQ-1048** is in the invoices folder. Its status is **Processed** and its type is **Invoice**. Open the row to check the extracted values against the original file.
+
+![AP vault in list view. AQ-1048 is in the invoices folder with status Processed and type Invoice.](/images/vault-ap-document-list.jpeg "Clipboard")
+
+## Import a file
+
+If the document is missing, check that you’re in the right vault and folder. Select **Upload document**. Drag files or a folder into the box, select **Browse** for a local file, or choose **Use an integration** for a connected source.
+
+Check the files and the **Assign documents to myself** option before selecting **Import**. Dropping a folder into the box also includes its subfolders.
+
+![Import your documents with Browse, drag and drop or Use an integration. Import is disabled until a file is selected.](/images/vault-import-documents.jpeg "Clipboard")
+
+## Check a value against the file
+
+In **Tags**, search for **Invoice total amount**. In the PDF search box, enter **Gross total**. The two boxes search different things. The first narrows the tag cards and the second finds the words on the page.
+
+On the sample invoice, £1,000 plus £200 VAT gives £1,200. The extracted amount matches the gross total. If you see £1,000 instead, check whether the extraction picked up the net subtotal before you edit the answer.
+
+![The PDF shows GBP 1,000 net and GBP 200 VAT. The highlighted gross total and the Invoice total amount tag both show GBP 1,200.](/images/vault-invoice-total-evidence.jpeg "Clipboard")
+
+**Processed** means extraction has finished. A result can still be missing or need a correction. For example, if the purchase order number is absent from the invoice, leave it unanswered and check the supporting documents before validating it.
+
 ## Core concepts
 
 - A Vault contains documents and folders for a team or business unit.
