@@ -16,7 +16,8 @@
 - [Document review examples](https://llms.textmine.com/llms-full.txt) show how to check invoices against signed contracts, flag conflicting ownership records and cite the page that changes an amount.
 - [Document AI test kit](https://textmine.com/document-ai-test-kit) provides 66 fictional cases and answer keys.
 - [Enterprise pricing](https://textmine.com/pricing) depends on features, organisation size and single- or multi-tenant deployment. [Request a quote](https://textmine.com/pricing#request-quote).
-- [Document AI pricing](https://documents.textmine.com/pricing) covers pay-as-you-go extraction. The Developer plan has no monthly base fee. Metered API access requires an active Microsoft Marketplace subscription.
+- [Standalone Document AI policy rules](https://docs.textmine.com/integrations/document-ai-rules.md) explains direct file uploads, OCR and JSON or RDF output. See [POST /v1/rules](https://developers.textmine.com/api-reference/post-v1-rules.md) for the request and response schemas.
+- [Document AI pricing](https://documents.textmine.com/pricing) covers pay-as-you-go extraction with [prepaid Stripe credits](https://documents.textmine.com/credits) or a [Microsoft Marketplace subscription](https://documents.textmine.com/marketplace). Use the regional Document AI key issued for your billing method.
 
 ## Current sections
 

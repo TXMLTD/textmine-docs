@@ -123,6 +123,7 @@
           "integrations/textmine-cli",
           "integrations/cli-quickstart",
           "integrations/api-and-developer-docs",
+          "integrations/document-ai-rules",
           "integrations/zapier"
         ]
       },
