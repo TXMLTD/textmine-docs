@@ -1,0 +1,101 @@
+---
+title: "Extract policy rules with Document AI"
+sidebarTitle: "Document AI policy rules"
+description: "Send one document or scan to POST /v1/rules. Get rules, quotes and page numbers in JSON or RDF N-Triples without creating a Vault document."
+keywords: ["Document AI", "policy rules", "rule extraction", "OCR", "JSON", "RDF", "N-Triples"]
+---
+
+Use the standalone [Document AI API](https://developers.textmine.com/api-reference/post-v1-rules) when your application needs the rules in a single English document. Send the text or file once. The response includes the wording and page for each rule the service finds.
+
+For example, “Staff must report incidents within 24 hours of discovery” identifies **staff** as the actor, **report incidents** as the action and **discovery** as the start of the 24-hour deadline.
+
+If you need to check whether clauses conflict or compare versions, use [policy review in Explore](/vault/policy-conflicts). The standalone endpoint extracts rules without creating a Vault document or deciding whether someone complied.
+
+## Before you start
+
+1. [Buy prepaid credits through Stripe](https://documents.textmine.com/credits) or [activate Microsoft Marketplace access](https://documents.textmine.com/marketplace). Choose where you want to process the document.
+2. Save the regional **Document AI key** in your server's secret manager. The examples read it from `TEXTMINE_DOCUMENT_KEY`. A workspace API key cannot be used here.
+3. Use the host for the region that issued your key. The examples below use the EU host. For a US key, change the hostname in each request.
+
+| Region | Base URL |
+| --- | --- |
+| EU (Sweden Central) | `https://eu.documents.textmine.com` |
+| US (East US) | `https://us.documents.textmine.com` |
+
+## Choose an output format
+
+<Tabs>
+  <Tab title="Text to JSON">
+    Send the clause in `document.text`. JSON is the default response.
+
+    ```bash
+    curl --fail-with-body --silent --show-error --max-time 320 \
+      'https://eu.documents.textmine.com/v1/rules' \
+      -H "Authorization: Bearer $TEXTMINE_DOCUMENT_KEY" \
+      -H 'Content-Type: application/json' \
+      --data '{"document":{"text":"Staff must report incidents within 24 hours of discovery."}}'
+    ```
+
+    The first item in `rules` includes the following fields.
+
+    ```json
+    {
+      "kind": "REQUIRED",
+      "actor": "staff",
+      "action": "report incidents",
+      "trigger": "discovery",
+      "upper": "24",
+      "unit": "hour",
+      "page": 1,
+      "quote": "Staff must report incidents within 24 hours of discovery."
+    }
+    ```
+
+    Bounds such as `upper` are decimal strings. The full result also includes the character offsets, rule status and page usage.
+  </Tab>
+
+  <Tab title="Scanned PDF to RDF">
+    Put `policy.pdf` in your working directory. This request sends the file directly and saves the result to `policy.nt`.
+
+    ```bash
+    curl --fail --silent --show-error --max-time 320 \
+      'https://eu.documents.textmine.com/v1/rules?format=rdf' \
+      -H "Authorization: Bearer $TEXTMINE_DOCUMENT_KEY" \
+      -F 'file=@policy.pdf;type=application/pdf' \
+      -F 'language=eng' \
+      --output policy.nt
+    ```
+
+    The file contains UTF-8 RDF N-Triples (`application/n-triples`). In the `https://textmine.com/ns/policy/v1#` vocabulary, `hasRule` links an extraction to a rule and `source` links the rule to its page. Read `quote` for the source wording.
+  </Tab>
+</Tabs>
+
+You can request either format for any supported input. Set `format` to `json` or `rdf` once in the URL, JSON body or upload form. To get JSON from the same PDF, remove `?format=rdf` and change the output filename to `policy.json`.
+
+The service accepts PDF, DOCX, PNG, JPEG and UTF-8 text. It runs optical character recognition (OCR) on pages that need it, including scans in a mixed PDF. You can skip a separate OCR request. The `language` setting changes how OCR reads the page. Rule extraction recognises English.
+
+## Review the source
+
+- Follow the page number and quote back to the original. Pages start at 1. The `start` and `end` offsets count Unicode code points from zero on the extracted page and exclude the end position.
+- Check rules marked `REVIEW` for missing context, conditions or exceptions. An `EXPLICIT` status means the parser recognised the wording.
+- Check `low_quality_pages` and `blank_pages`. An empty result can mean the service could not read a relevant clause.
+
+## Limits and cost
+
+Send one file up to 8 MiB per request. The request can be up to 12 MiB in total. The service accepts up to 32 pages and 300,000 extracted characters and returns up to 2,048 rules. Text and DOCX each count as one logical page.
+
+A successful extraction costs **0.2 processing units per document**, plus **0.1 per native page** or **0.5 per OCR page**. Each page counts once. An empty successful result still incurs a charge. JSON and RDF cost the same.
+
+| Example | Units | USD before tax at the US rate |
+| --- | ---: | ---: |
+| One text input | 0.3 | 0.0003 |
+| One scanned page | 0.7 | 0.0007 |
+| One PDF with three native pages and two scans | 1.5 | 0.0015 |
+
+Check `usage.pages` and `usage.ocr_pages` to reconcile the charge. A PDF can temporarily reserve up to 16.2 units. The final charge uses the pages processed. See [Document AI pricing](https://documents.textmine.com/pricing) for current rates.
+
+## If a request fails
+
+Check the HTTP status and the JSON `error.code`, even when you requested RDF. For a 400 response, check that you set `format` only once. For 401 or 403, check that your key belongs to the selected region. For 402, check the available balance or spending limit.
+
+See the [developer quickstart](https://developers.textmine.com/docs/document-ai-rules) for more troubleshooting, the [API reference](https://developers.textmine.com/api-reference/post-v1-rules) for all request and response fields, and the [Python examples](https://documents.textmine.com/guide#rules) for a complete file upload.

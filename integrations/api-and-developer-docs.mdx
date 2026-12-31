@@ -3,9 +3,10 @@ title: "API and developer docs"
 description: "Where developers and agents should go for API reference, MCP setup, and exact operation IDs."
 ---
 
-Use this page to route developers and agents from product documentation into the API execution layer.
+Choose the API for the task.
 
-TextMine product documentation lives at this site. API reference, documentation MCP, exact schemas, operation IDs, and client setup guides live at [developers.textmine.com](https://developers.textmine.com).
+- To work with documents, teams and workflows in a TextMine workspace, use [Public API v3](https://developers.textmine.com/docs/getting-started).
+- To [extract policy rules from one document or scan](/integrations/document-ai-rules), use the standalone Document AI API. It accepts a regional Document AI key and returns JSON or RDF in one response. You do not need to upload the file to Vault.
 
 ## Developer hub links
 
@@ -13,16 +14,17 @@ TextMine product documentation lives at this site. API reference, documentation 
 | --- | --- |
 | Developer home | [developers.textmine.com/page/developer-home](https://developers.textmine.com/page/developer-home) |
 | Public API V3 quickstart | [developers.textmine.com/docs/getting-started](https://developers.textmine.com/docs/getting-started) |
-| API reference | [Public API v3 reference](https://developers.textmine.com/reference/checkv3health) |
+| Public API v3 reference | [Workspace operations](https://developers.textmine.com/reference/checkv3health) |
+| Standalone Document AI | [Quickstart](https://developers.textmine.com/docs/document-ai-rules) and [POST /v1/rules](https://developers.textmine.com/api-reference/post-v1-rules) |
 | Agent instructions | [developers.textmine.com/docs/for-agents](https://developers.textmine.com/docs/for-agents) |
 | MCP quickstart | [developers.textmine.com/docs/textmine-mcp](https://developers.textmine.com/docs/textmine-mcp) |
 | Documentation MCP endpoint | `https://developers.textmine.com/_mcp` for public documentation only. No key required. |
 | Developer index | [developers.textmine.com/llms.txt](https://developers.textmine.com/llms.txt) |
 | Agent context pack | [developers.textmine.com/page/llms-full](https://developers.textmine.com/page/llms-full) |
 
-## How to access the API
+## How to access Public API v3
 
-Use Public API V3 for new integrations and agent work.
+Use these credentials for workspace integrations and agent work.
 
 1. Confirm the user has access to the relevant TextMine organization, team, Vault, provider, or workflow.
 2. Create or request an API credential through the TextMine admin/developer access flow for that organization.
@@ -99,4 +101,4 @@ For API-backed work, agents should follow this pattern:
 
 ## Current API focus
 
-New integrations should use Public API V3. V2 remains available as legacy reference, but V3 is the agent-friendly surface for current public API work.
+Use Public API v3 for new workspace integrations. Public API v2 remains available as a legacy reference. The standalone Document AI service uses its own regional hosts and versioned endpoints.
